@@ -1,0 +1,180 @@
+/*
+ * VARGAS ORIGINAL — közös arculati réteg
+ * Újrahasználható a későbbi moduloknál (Futball IQ, Draft, Battle).
+ * Színek: fekete #000000, piros #BD1522, fehér #FFFFFF.
+ */
+
+:root {
+  /* Márkaszínek */
+  --black: #000000;
+  --red: #bd1522;
+  --red-bright: #e6202f;
+  --white: #ffffff;
+
+  /* Felületek (sötét háttér rétegei) */
+  --bg-0: #050507;
+  --bg-1: #0d0d11;
+  --surface: #14141a;
+  --surface-2: #1c1c24;
+  --border: #2a2a34;
+
+  /* Szöveg */
+  --text: #f5f5f7;
+  --text-dim: #a0a0ac;
+  --text-faint: #6a6a76;
+
+  /* Állapotszínek */
+  --good: #25d07d;
+  --good-glow: rgba(37, 208, 125, 0.55);
+  --bad: #ff3b46;
+  --bad-glow: rgba(255, 59, 70, 0.5);
+
+  /* Neon-glow tokenek */
+  --glow-red: 0 0 22px rgba(189, 21, 34, 0.55), 0 0 4px rgba(230, 32, 47, 0.9);
+  --glow-soft: 0 8px 30px rgba(0, 0, 0, 0.55);
+
+  /* Tipográfia */
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  /* Méretek */
+  --maxw: 460px;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --tap: 52px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(189, 21, 34, 0.22), transparent 60%),
+    radial-gradient(90% 60% at 80% 110%, rgba(189, 21, 34, 0.12), transparent 55%),
+    var(--bg-0);
+  background-attachment: fixed;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* App-konténer: mobil-first, középre fogva asztalon */
+.app {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+}
+
+/* Márka-fejléc */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 0 14px;
+}
+
+.brand__mark {
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.brand__mark .accent {
+  color: var(--red-bright);
+  text-shadow: var(--glow-red);
+}
+
+.brand__sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Tipográfia-segédek */
+.title {
+  font-weight: 900;
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  font-size: clamp(0.9rem, 4vw, 1rem);
+  margin: 8px 0 0;
+}
+
+/* Gombok */
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 800;
+  color: var(--white);
+  min-height: var(--tap);
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  width: 100%;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--red-bright), var(--red));
+  box-shadow: var(--glow-red);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.btn--primary:hover {
+  box-shadow: 0 0 30px rgba(189, 21, 34, 0.75), 0 0 6px rgba(230, 32, 47, 1);
+}
+
+.btn--ghost {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn--ghost:hover {
+  border-color: var(--red);
+}
+
+/* Belépő animáció minden képernyőhöz */
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Akadálymentesség: redukált mozgás */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

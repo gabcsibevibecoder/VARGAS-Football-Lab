@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Ki ez a játékos? — VARGAS Football Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/brand.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <span class="brand__mark">VARGAS <span class="accent">ORIGINAL</span></span>
+      <span class="brand__sub">Football Lab</span>
+    </header>
+    <button id="soundToggle" class="sound-toggle" aria-label="Hang be/ki" title="Hang be/ki">🔊</button>
+
+    <!-- ============ KEZDŐ / KATEGÓRIAVÁLASZTÓ ============ -->
+    <section id="screen-home" class="screen is-active" aria-label="Kategóriaválasztó">
+      <div class="home__head">
+        <h1 class="title">Ki ez a <span class="accent">játékos?</span></h1>
+        <p class="subtitle">4 állítás. 4 tipp. 10 kérdés.<br />Hány focistát ismersz fel?</p>
+      </div>
+      <div id="catGrid" class="cat-grid" role="list"></div>
+      <p class="home__hint">Válassz kategóriát a kezdéshez 👆</p>
+    </section>
+
+    <!-- ============ JÁTÉKMENET ============ -->
+    <section id="screen-game" class="screen" aria-label="Játékmenet">
+      <div class="hud">
+        <div class="hud__stat">
+          <div class="num"><span id="qIndex">1</span><span class="lbl-slash">/10</span></div>
+          <div class="lbl">Kérdés</div>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="progressBar" class="progress__bar"></div></div>
+        <div class="hud__stat hud__stat--streak" id="streakStat">
+          <div class="num" id="streakNum">0</div>
+          <div class="lbl">Sorozat</div>
+        </div>
+      </div>
+      <div class="hud" style="grid-template-columns: 1fr auto; margin-top:-4px;">
+        <div></div>
+        <div class="hud__stat"><div class="num" id="scoreNum">0</div><div class="lbl">Pont</div></div>
+      </div>
+
+      <div class="timer" aria-hidden="true"><div id="timerBar" class="timer__bar"></div></div>
+
+      <div class="question">
+        <div class="question__head">Ki vagyok?</div>
+        <ul id="clues" class="clues"></ul>
+        <button id="revealBtn" class="btn btn--ghost reveal-btn">
+          Még egy nyom <span class="pts"></span>
+        </button>
+
+        <div id="answers" class="answers"></div>
+
+        <div id="funfact" class="funfact"></div>
+        <button id="nextBtn" class="btn btn--primary next-btn">Következő →</button>
+      </div>
+    </section>
+
+    <!-- ============ EREDMÉNY ============ -->
+    <section id="screen-result" class="screen result" aria-label="Eredmény">
+      <div id="shareCard" class="share-card">
+        <div>
+          <div class="share-card__brand">VARGAS <span class="accent">ORIGINAL</span></div>
+          <div class="share-card__game">Ki ez a játékos?</div>
+        </div>
+        <div class="share-card__center">
+          <div id="rankEmoji" class="share-card__rank-emoji">🏆</div>
+          <div class="share-card__score"><span id="finalScore">0</span><small>pont</small></div>
+          <div id="rankTitle" class="share-card__rank">Világklasszis</div>
+          <div id="resultCorrect" class="share-card__cat"><span id="finalCorrect">0</span> / <span id="finalTotal">10</span> helyes</div>
+          <div id="resultCat" class="share-card__cat">Jelenlegi sztárok</div>
+        </div>
+        <div class="share-card__cta">Meg tudod verni? 🔥</div>
+      </div>
+
+      <p id="resultMsg" class="result__msg"></p>
+
+      <div class="result__actions">
+        <button id="shareBtn" class="btn btn--primary">Megosztás 📲</button>
+        <div class="row">
+          <button id="replayBtn" class="btn btn--ghost">Újra ↺</button>
+          <button id="homeBtn" class="btn btn--ghost">Kategóriák</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

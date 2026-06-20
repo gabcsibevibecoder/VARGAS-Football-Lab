@@ -1,0 +1,314 @@
+/*
+ * "Ki ez a játékos?" — játék-specifikus elrendezés
+ */
+
+/* Képernyőkezelés */
+.screen { display: none; flex: 1; flex-direction: column; }
+.screen.is-active { display: flex; animation: screenIn 0.35s ease both; }
+
+/* ---------- Kezdő / kategóriaválasztó ---------- */
+.home__head { text-align: center; margin: 8px 0 22px; }
+.home__head .title .accent { color: var(--red-bright); text-shadow: var(--glow-red); }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cat-card {
+  position: relative;
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+  text-align: left;
+}
+
+.cat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80% 60% at 80% 0%, rgba(189, 21, 34, 0.25), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cat-card:hover,
+.cat-card:focus-visible {
+  border-color: var(--red);
+  box-shadow: var(--glow-red);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.cat-card:hover::after { opacity: 1; }
+.cat-card:active { transform: scale(0.98); }
+
+.cat-card__emoji { font-size: 2.1rem; line-height: 1; }
+.cat-card__name { font-weight: 800; font-size: 1.02rem; position: relative; z-index: 1; }
+.cat-card__count { font-size: 0.72rem; color: var(--text-faint); position: relative; z-index: 1; }
+
+.cat-card--mixed {
+  grid-column: 1 / -1;
+  min-height: auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(189, 21, 34, 0.28), var(--surface));
+  border-color: var(--red);
+}
+.cat-card--mixed .cat-card__emoji { font-size: 1.7rem; }
+
+.home__hint {
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  margin-top: 18px;
+}
+
+/* ---------- HUD (játék fejléc) ---------- */
+.hud {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hud__stat { text-align: center; min-width: 52px; }
+.hud__stat .num { font-weight: 900; font-size: 1.15rem; line-height: 1; }
+.hud__stat .lbl { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-faint); }
+.hud__stat--streak .num { color: var(--red-bright); }
+.hud__stat--streak.is-hot .num { text-shadow: var(--glow-red); }
+
+.progress {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress__bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--red), var(--red-bright));
+  transition: width 0.4s ease;
+}
+
+/* Időzítő-sáv */
+.timer {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.timer__bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--good), #6be0a8);
+  transform-origin: left center;
+}
+.timer__bar.is-running { animation: timerDrain linear forwards; }
+.timer__bar.is-low { background: linear-gradient(90deg, var(--bad), #ff7b82); }
+@keyframes timerDrain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* ---------- Kérdés / nyomok ---------- */
+.question { flex: 1; display: flex; flex-direction: column; }
+
+.question__head {
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+
+.clues { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.clue {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px 13px 16px;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  animation: clueIn 0.4s ease both;
+}
+@keyframes clueIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.clue--locked {
+  border-left-color: var(--border);
+  color: var(--text-faint);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+}
+.clue--locked .lock { opacity: 0.7; }
+
+.reveal-btn {
+  align-self: center;
+  width: auto;
+  padding: 10px 18px;
+  min-height: 44px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+.reveal-btn .pts { color: var(--text-faint); font-weight: 600; font-size: 0.82em; }
+
+/* ---------- Válaszok ---------- */
+.answers { display: grid; gap: 10px; margin-top: auto; }
+
+.answer {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+  min-height: var(--tap);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.answer:hover:not(:disabled) { border-color: var(--red); }
+.answer:active:not(:disabled) { transform: scale(0.98); }
+.answer:disabled { cursor: default; }
+
+.answer.is-correct {
+  background: rgba(37, 208, 125, 0.16);
+  border-color: var(--good);
+  box-shadow: 0 0 18px var(--good-glow);
+  animation: pop 0.3s ease;
+}
+.answer.is-wrong {
+  background: rgba(255, 59, 70, 0.14);
+  border-color: var(--bad);
+  box-shadow: 0 0 16px var(--bad-glow);
+}
+.answer.is-dim { opacity: 0.45; }
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* Fun fact buborék */
+.funfact {
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  display: none;
+  animation: clueIn 0.4s ease both;
+}
+.funfact.is-shown { display: block; }
+.funfact b { color: var(--text); }
+
+.next-btn { margin-top: 14px; display: none; }
+.next-btn.is-shown { display: block; animation: clueIn 0.35s ease both; }
+
+/* ---------- Eredménykártya (9:16, megosztásra) ---------- */
+.result { align-items: center; text-align: center; }
+
+.share-card {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 9 / 16;
+  margin: 6px auto 18px;
+  border-radius: 22px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(189, 21, 34, 0.4), transparent 60%),
+    linear-gradient(180deg, var(--bg-1), #000);
+  border: 1px solid var(--border);
+  box-shadow: var(--glow-soft);
+  overflow: hidden;
+}
+.share-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 40% at 50% 100%, rgba(189, 21, 34, 0.22), transparent 70%);
+}
+.share-card__brand { position: relative; font-weight: 900; letter-spacing: 0.2em; font-size: 0.8rem; text-transform: uppercase; }
+.share-card__brand .accent { color: var(--red-bright); }
+.share-card__game { position: relative; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px; }
+
+.share-card__center { position: relative; }
+.share-card__rank-emoji { font-size: 3.4rem; line-height: 1; }
+.share-card__score {
+  font-weight: 900;
+  font-size: 4.6rem;
+  line-height: 0.95;
+  margin: 6px 0 2px;
+  text-shadow: var(--glow-red);
+}
+.share-card__score small { font-size: 1.6rem; color: var(--text-dim); font-weight: 800; }
+.share-card__rank { font-size: 1.3rem; font-weight: 800; margin-top: 6px; }
+.share-card__cat { position: relative; font-size: 0.82rem; color: var(--text-dim); }
+.share-card__cta { position: relative; font-size: 0.74rem; color: var(--text-faint); letter-spacing: 0.04em; }
+
+.result__msg { color: var(--text-dim); font-size: 0.95rem; margin: 0 0 16px; min-height: 1.2em; }
+.result__actions { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.result__actions .row { display: flex; gap: 10px; }
+.result__actions .row .btn { flex: 1; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface-2);
+  border: 1px solid var(--red);
+  color: var(--text);
+  padding: 11px 18px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 50;
+}
+.toast.is-shown { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Némító gomb */
+.sound-toggle {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 6px;
+  line-height: 1;
+}
