@@ -117,6 +117,26 @@ body {
   color: var(--text-dim);
 }
 
+.back-link {
+  position: absolute;
+  top: 14px;
+  left: max(16px, calc(50% - 214px));
+  z-index: 5;
+  padding: 5px 0;
+  color: var(--text-faint);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: var(--white);
+  outline: none;
+}
+
 /* Tipográfia-segédek */
 .title {
   font-weight: 900;

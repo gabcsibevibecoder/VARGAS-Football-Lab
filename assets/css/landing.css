@@ -1,7 +1,7 @@
 :root {
   --black: #0e0f0f;
   --black-soft: #151616;
-  --red: #e3171d;
+  --red: #e3171d; /* VARGAS logo red */
   --white: #ffffff;
   --off-white: #f5f5f3;
   --gray: #62636a;
@@ -560,7 +560,23 @@ a { color: inherit; }
   font-size: 0.75rem;
 }
 
-.footer-brand { color: var(--white); font-size: 0.86rem; font-weight: 900; letter-spacing: 0.14em; }
+.footer-logo {
+  position: relative;
+  width: 132px;
+  height: 30px;
+  display: block;
+  overflow: hidden;
+}
+
+.footer-logo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 132px;
+  height: auto;
+  display: block;
+  transform: translate(-50%, -50%);
+}
 
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
