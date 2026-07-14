@@ -7,8 +7,9 @@
 :root {
   /* Márkaszínek */
   --black: #000000;
-  --red: #bd1522;
-  --red-bright: #e6202f;
+  --red: #c90f1d;
+  --red-bright: #ed171e;
+  --vargas-red: #ed171d;
   --white: #ffffff;
 
   /* Felületek (sötét háttér rétegei) */
@@ -83,27 +84,37 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 6px 0 14px;
+  gap: 9px;
+  padding: 3px 0 18px;
+  min-height: 48px;
 }
 
-.brand__mark {
-  font-weight: 900;
-  letter-spacing: 0.18em;
-  font-size: 0.95rem;
-  text-transform: uppercase;
+.brand__logo {
+  width: 178px;
+  height: 32px;
+  flex: 0 0 auto;
+  background: url("../../../../logo/Vargas%20logo-06.png") center 49.5% / 200px auto no-repeat;
 }
 
-.brand__mark .accent {
-  color: var(--red-bright);
-  text-shadow: var(--glow-red);
+.brand__divider {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(transparent, var(--red-bright), transparent);
+}
+
+@media (max-width: 360px) {
+  .brand__logo {
+    width: 158px;
+    background-size: 178px auto;
+  }
 }
 
 .brand__sub {
-  font-size: 0.62rem;
-  letter-spacing: 0.32em;
+  font-size: 0.55rem;
+  line-height: 1.35;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--text-dim);
 }
 
 /* Tipográfia-segédek */

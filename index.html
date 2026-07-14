@@ -2,9 +2,159 @@
 <html lang="hu">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=games/Ki-ez-a-játékos/app/index.html" />
-  <title>VARGAS Football Lab</title>
-  <script>window.location.replace("games/Ki-ez-a-játékos/app/index.html");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0f0f" />
+  <meta name="description" content="VARGAS — focis kvízek és játékok egy helyen." />
+  <title>VARGAS — Focis játékok</title>
+  <link rel="icon" type="image/png" href="logo/Vargas%20logo-05.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
 </head>
-<body></body>
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomhoz</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="VARGAS — kezdőlap">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="logo/Vargas%20logo-06.png" alt="" />
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Fő navigáció">
+        <a href="#featured">Kiemelt játék</a>
+        <a href="#games">Játékok</a>
+        <a href="#community">Közösség</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> VARGAS</p>
+          <h1 id="hero-title">Mennyire<br />ismered a <em>focit?</em></h1>
+          <p class="hero-lead">Tedd próbára a tudásod gyors, látványos focis játékokban. Nincs regisztráció — csak te és a következő kérdés.</p>
+          <a class="button button-primary" href="games/Ki-ez-a-játékos/app/index.html">
+            Ki ez a játékos?
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-v-mark"></div>
+          <div class="hero-ball"></div>
+          <div class="score-card">
+            <span class="score-label">Kvíz</span>
+            <strong>64</strong>
+            <span class="score-out-of">játékos / 4 kategória</span>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#featured" aria-label="Tovább a kiemelt játékhoz">
+        <span aria-hidden="true">↓</span> Felfedezés
+      </a>
+    </section>
+
+    <section id="featured" class="section section-light featured" aria-labelledby="featured-title">
+      <span class="section-v" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark"><span></span> Kiemelt játék</p>
+            <h2 id="featured-title">Ki ez a játékos?</h2>
+          </div>
+          <p>Négy állítás. Négy válasz. Tíz játékos. Minél kevesebb nyomból találod ki, annál több pontot szerzel.</p>
+        </div>
+
+        <article class="featured-card">
+          <div class="featured-art" aria-hidden="true">
+            <span class="featured-index">01</span>
+            <div class="pitch-lines"></div>
+            <div class="question-mark">?</div>
+          </div>
+          <div class="featured-content">
+            <span class="status status-live">Játszható</span>
+            <h3>Ismerd fel a játékost a nyomokból!</h3>
+            <p>Válassz kategóriát, építs sorozatot, és derítsd ki, milyen szinten áll a focitudásod.</p>
+            <ul class="game-meta" aria-label="A játék jellemzői">
+              <li>10 kérdés</li>
+              <li>4 kategória</li>
+              <li>20 mp / kérdés</li>
+            </ul>
+            <a class="button button-dark" href="games/Ki-ez-a-játékos/app/index.html">
+              Próbáld ki!
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="games" class="section games" aria-labelledby="games-title">
+      <span class="section-v" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-heading section-heading-dark">
+          <div>
+            <p class="eyebrow"><span></span> Következő játékok</p>
+            <h2 id="games-title">Hamarosan a pályán</h2>
+          </div>
+          <p>Új kihívások készülnek. Mindegyik gyors, egyszerű és a fociról szól.</p>
+        </div>
+
+        <div class="game-grid">
+          <article class="game-card">
+            <div class="game-card-top"><span>02</span><span class="status">Hamarosan</span></div>
+            <div><p class="game-kicker">Kvíz</p><h3>Futball IQ</h3><p>Tíz kérdés, amely megmutatja, mennyire látod át a játékot.</p></div>
+          </article>
+          <article class="game-card">
+            <div class="game-card-top"><span>03</span><span class="status">Hamarosan</span></div>
+            <div><p class="game-kicker">Felismerés</p><h3>Melyik csapat?</h3><p>Címerek, színek és stadionok — felismered mindet?</p></div>
+          </article>
+          <article class="game-card">
+            <div class="game-card-top"><span>04</span><span class="status">Hamarosan</span></div>
+            <div><p class="game-kicker">Karrierút</p><h3>Hol játszott?</h3><p>Klubról klubra: találd ki, melyik játékos útját látod.</p></div>
+          </article>
+          <article class="game-card">
+            <div class="game-card-top"><span>05</span><span class="status">Hamarosan</span></div>
+            <div><p class="game-kicker">Párharc</p><h3>Player Battle</h3><p>Két klasszis, egy döntés. Te kit választanál?</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="community" class="section section-light community" aria-labelledby="community-title">
+      <span class="section-v" aria-hidden="true"></span>
+      <div class="container community-grid">
+        <div class="community-copy">
+          <p class="eyebrow eyebrow-dark"><span></span> VARGAS közösség</p>
+          <h2 id="community-title">A játék a közösségben folytatódik.</h2>
+          <p>Kövess minket a legfrissebb focis tartalmakért, kihívásokért és a következő játékok híreiért.</p>
+        </div>
+        <div class="social-list" aria-label="Közösségi csatornák — a linkek hamarosan érkeznek">
+          <a href="#community" class="social-link" aria-label="YouTube — link hamarosan">
+            <span>YouTube</span><small>Hamarosan</small><b aria-hidden="true">↗</b>
+          </a>
+          <a href="#community" class="social-link" aria-label="Instagram — link hamarosan">
+            <span>Instagram</span><small>Hamarosan</small><b aria-hidden="true">↗</b>
+          </a>
+          <a href="#community" class="social-link" aria-label="TikTok — link hamarosan">
+            <span>TikTok</span><small>Hamarosan</small><b aria-hidden="true">↗</b>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">VARGAS</span>
+      <p>Focis játékok. Egyszerűen.</p>
+      <small>© 2026 VARGAS</small>
+    </div>
+  </footer>
+</body>
 </html>
