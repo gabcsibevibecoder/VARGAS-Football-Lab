@@ -1,6 +1,6 @@
 # VARGAS Football Lab
 
-Interaktív, mobil-first focis játékplatform. Az első elkészült modul:
+Interaktív, mobil-first focis játékplatform. Elkészült játékok:
 
 ## 🎮 „Ki ez a játékos?"
 
@@ -9,34 +9,35 @@ Interaktív, mobil-first focis játékplatform. Az első elkészült modul:
 
 **Kategóriák:** Magyar játékosok 🇭🇺 · Jelenlegi sztárok ⭐ · Régi legendák 🏆 · Kapusok 🧤 · Vegyes 🎲
 
+## ✅ „VARGAS Ténypróba — Igaz vagy hamis?”
+
+10 véletlenszerű focis állítás, két válaszlehetőség és minden döntés után azonnali, forrással ellátott magyarázat. Nincs időlimit; az újrajátszás minden alkalommal új kérdéssorrendet választ a kérdésbankból.
+
 ---
 
 ## ▶️ Futtatás
 
-A modul **tiszta HTML/CSS/JS** — nincs build, nincs telepítés, nincs szerverfüggőség.
+A projekt **tiszta HTML/CSS/JS** — nincs build és nincs telepítendő csomag. A JSON-kérdésbank miatt a teljes projektet helyi HTTP-szerverről ajánlott futtatni.
 
-### 1. Legegyszerűbb mód (ajánlott)
-Nyisd meg dupla kattintással:
+### 1. Helyi szerver (ajánlott)
+
+Indíts statikus szervert a repository gyökeréből:
+
+```
+python -m http.server 8123
+```
+
+Landing oldal: `http://localhost:8123/`
+
+VARGAS Ténypróba: `http://localhost:8123/games/igaz-vagy-hamis/app/`
+
+### 2. A „Ki ez a játékos?” közvetlen megnyitása
+
+Az első játék továbbra is működik `file://` alól, mert az adatokat JavaScript-fájlból olvassa:
 
 ```
 games/Ki-ez-a-játékos/app/index.html
 ```
-
-A játék `file://` alól is teljesen működik (nincs `fetch`, az adat sima `data.js`).
-
-### 2. Helyi szerverrel (opcionális)
-Ha mégis HTTP-n keresztül szeretnéd futtatni (pl. mobilról a hálózaton), indíts egy
-statikus szervert az `app` mappából. Példák, ha van telepítve hozzá futtatókörnyezet:
-
-```bash
-# Python 3
-python -m http.server 8123 --directory "games/Ki-ez-a-játékos/app"
-
-# Node.js
-npx serve "games/Ki-ez-a-játékos/app"
-```
-
-Majd nyisd meg: `http://localhost:8123/`
 
 ---
 
@@ -48,21 +49,34 @@ VARGAS-Football_Lab/
 ├── docs/                       # projekt-vízió, arculat, célközönség, szabályok
 ├── assets/                     # logók, színek, közösségi médiás képek
 └── games/
-    └── Ki-ez-a-játékos/
-        ├── projekt-leírása.md
-        ├── game-spec.md
-        ├── data-structure.md
-        └── app/                # ← a futtatható modul
+    ├── Ki-ez-a-játékos/
+    │   ├── projekt-leírása.md
+    │   ├── game-spec.md
+    │   ├── data-structure.md
+    │   └── app/                # ← a futtatható modul
+    │       ├── index.html
+    │       ├── css/
+    │       │   ├── brand.css   # közös VARGAS arculat (újrahasználható)
+    │       │   └── game.css    # játék-specifikus elrendezés
+    │       └── js/
+    │           ├── data.js     # kategóriák + játékosok (adatvezérelt)
+    │           ├── schema.js   # adat-validáció betöltéskor
+    │           ├── utils.js    # segédfüggvények
+    │           └── game.js     # játéklogika
+    └── igaz-vagy-hamis/         # az új játékstruktúra referenciamintája
+        ├── README.md
+        ├── data/
+        │   └── questions.json
+        ├── assets/
+        └── app/
             ├── index.html
-            ├── css/
-            │   ├── brand.css   # közös VARGAS arculat (újrahasználható)
-            │   └── game.css    # játék-specifikus elrendezés
+            ├── css/game.css
             └── js/
-                ├── data.js     # kategóriák + játékosok (adatvezérelt)
-                ├── schema.js   # adat-validáció betöltéskor
-                ├── utils.js    # segédfüggvények
-                └── game.js     # játéklogika
+                ├── schema.js
+                └── game.js
 ```
+
+Az új játékok egységes szerkezete: `data/`, `app/`, `assets/`, `README.md`. A régebbi „Ki ez a játékos?” modul átszervezése nem része a Sprint 2-nek, így annak működő útvonalai változatlanok maradtak.
 
 ---
 
@@ -93,6 +107,10 @@ A rendszer **adatvezérelt** — kód módosítása nélkül bővíthető. Csak 
 
 A `schema.js` betöltéskor a böngésző konzoljára figyelmeztet, ha egy rekord hibás
 (pl. nem pontosan 4 állítás).
+
+### VARGAS Ténypróba
+
+Az új kérdések a `games/igaz-vagy-hamis/data/questions.json` fájlba kerülnek. Minden rekordhoz kötelező az állítás, a helyes logikai válasz, a magyarázat, a nehézség, a kategória, a hivatalos forrás és az utolsó ellenőrzés dátuma. A részletes séma a játék saját `README.md` fájljában található.
 
 ---
 

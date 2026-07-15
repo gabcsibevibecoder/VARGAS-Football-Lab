@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0f0f" />
+  <meta name="description" content="VARGAS Ténypróba — tíz igaz vagy hamis focis állítás, azonnali magyarázatokkal." />
+  <title>VARGAS Ténypróba — Igaz vagy hamis?</title>
+  <link rel="icon" type="image/png" href="../../../logo/Vargas%20logo-05.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <a class="skip-link" href="#game-content">Ugrás a játékhoz</a>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="back-link" href="../../../index.html" aria-label="Vissza a VARGAS kezdőlapjára">← Vissza</a>
+      <a class="brand" href="../../../index.html" aria-label="VARGAS kezdőlap">
+        <img src="../../../logo/Vargas%20logo-06.png" alt="VARGAS" />
+      </a>
+      <span class="game-number" aria-hidden="true">02</span>
+    </header>
+
+    <main id="game-content" class="game" tabindex="-1">
+      <section id="screen-home" class="screen screen-home is-active" aria-labelledby="home-title">
+        <div class="home-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Igaz vagy hamis?</p>
+          <h1 id="home-title">VARGAS<br /><em>Ténypróba</em></h1>
+          <p class="lead">Tíz focis állítás. Két lehetőség. Minden válasz után rögtön megmutatjuk, mi az igazság.</p>
+
+          <button id="start-button" class="button button-primary" type="button" disabled>
+            Ténypróba indítása <span aria-hidden="true">→</span>
+          </button>
+          <p id="load-status" class="load-status" role="status">Kérdések betöltése…</p>
+        </div>
+
+        <aside class="home-card" aria-label="A játék jellemzői">
+          <span class="v-mark" aria-hidden="true"></span>
+          <strong>10</strong>
+          <span class="home-card-label">véletlenszerű kérdés</span>
+          <ul>
+            <li>Nincs időlimit</li>
+            <li>Azonnali magyarázat</li>
+            <li>Gyors újrajátszás</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="screen-quiz" class="screen screen-quiz" aria-labelledby="question-text" hidden>
+        <div class="quiz-status">
+          <p><span id="question-index">1</span> / <span id="question-total">10</span></p>
+          <div class="progress-track" role="progressbar" aria-label="Játék előrehaladása" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+            <span id="progress-bar"></span>
+          </div>
+          <p><span id="score">0</span> helyes</p>
+        </div>
+
+        <article class="question-card">
+          <p class="question-label">Igaz vagy hamis?</p>
+          <h1 id="question-text" tabindex="-1"></h1>
+
+          <div class="answer-grid" aria-label="Válaszlehetőségek">
+            <button class="answer-button" type="button" data-answer="true">
+              <span aria-hidden="true">✓</span> Igaz
+            </button>
+            <button class="answer-button" type="button" data-answer="false">
+              <span aria-hidden="true">×</span> Hamis
+            </button>
+          </div>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite" tabindex="-1" hidden>
+            <div class="feedback-heading">
+              <span id="feedback-icon" aria-hidden="true"></span>
+              <strong id="feedback-verdict"></strong>
+            </div>
+            <p id="feedback-explanation"></p>
+            <a id="feedback-source" href="#" target="_blank" rel="noopener noreferrer">Forrás megnyitása ↗</a>
+          </div>
+
+          <button id="next-button" class="button button-primary next-button" type="button" hidden>
+            Következő kérdés <span aria-hidden="true">→</span>
+          </button>
+        </article>
+      </section>
+
+      <section id="screen-result" class="screen screen-result" aria-labelledby="result-title" hidden>
+        <p class="eyebrow"><span aria-hidden="true"></span> Végeredmény</p>
+        <div id="result-emoji" class="result-emoji" aria-hidden="true">🏆</div>
+        <p class="result-score"><strong id="final-score">0</strong><span>/10</span></p>
+        <h1 id="result-title" tabindex="-1">Igazi VARGAS-szakértő!</h1>
+        <p id="result-copy" class="result-copy"></p>
+        <button id="replay-button" class="button button-primary" type="button">
+          Újra játszom <span aria-hidden="true">↻</span>
+        </button>
+        <a class="result-back" href="../../../index.html">Vissza a játékokhoz</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>VARGAS</span>
+      <small>Focis játékok. Egyszerűen.</small>
+    </footer>
+  </div>
+
+  <script src="js/schema.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

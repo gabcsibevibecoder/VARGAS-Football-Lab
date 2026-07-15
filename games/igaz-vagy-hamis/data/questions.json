@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "game": "vargas-tenyproba",
+  "lastUpdated": "2026-07-15",
+  "questions": [
+    {
+      "id": "elso-ferfi-vb-1930",
+      "statement": "Az első férfi FIFA-világbajnokságot 1930-ban Uruguayban rendezték.",
+      "answer": true,
+      "explanation": "Az első férfi világbajnokság 1930. július 13-án kezdődött Uruguayban.",
+      "difficulty": 1,
+      "category": "vilagbajnoksag",
+      "source": {
+        "title": "FIFA — Milestone matches at the FIFA World Cup",
+        "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/milestone-landmark-matches-first"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "uruguay-ket-vb-cim",
+      "statement": "Uruguay 1930-ban és 1950-ben is férfi világbajnok lett.",
+      "answer": true,
+      "explanation": "Uruguay az 1930-as első tornát, majd az 1950-es brazíliai világbajnokságot is megnyerte.",
+      "difficulty": 1,
+      "category": "vilagbajnoksag",
+      "source": {
+        "title": "FIFA — Uruguay világbajnoki története",
+        "url": "https://www.fifa.com/es/tournaments/mens/worldcup/articles/cuantas-finales-mundial-participo-uruguay-historial"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "brazilia-hat-vb-cim",
+      "statement": "Brazília hatszor nyerte meg a férfi világbajnokságot.",
+      "answer": false,
+      "explanation": "Brazília öt világbajnoki címmel rekordtartó: 1958-ban, 1962-ben, 1970-ben, 1994-ben és 2002-ben győzött.",
+      "difficulty": 1,
+      "category": "vilagbajnoksag",
+      "source": {
+        "title": "FIFA — Teams with the most World Cup titles",
+        "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/teams-most-wins-titles-trophies"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "pele-harom-vb-cim",
+      "statement": "Pelé három férfi világbajnoki címet nyert.",
+      "answer": true,
+      "explanation": "Pelé 1958-ban, 1962-ben és 1970-ben lett világbajnok Brazíliával.",
+      "difficulty": 1,
+      "category": "vilagbajnoksag",
+      "source": {
+        "title": "FIFA — Pelé's unique World Cup treble",
+        "url": "https://www.fifa.com/en/articles/pele-three-world-cup-titles-only-player"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "magyarorszag-nyerte-1954-vb",
+      "statement": "Magyarország megnyerte az 1954-es világbajnokság döntőjét.",
+      "answer": false,
+      "explanation": "A magyar válogatott 2–0-ra is vezetett, de az NSZK végül 3–2-re megnyerte a berni döntőt.",
+      "difficulty": 1,
+      "category": "magyar-foci",
+      "source": {
+        "title": "FIFA — The Miracle of Bern",
+        "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/west-germany-hungary-1954-final"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "magyarorszag-ket-vb-donto",
+      "statement": "Magyarország két férfi világbajnoki döntőben szerepelt.",
+      "answer": true,
+      "explanation": "A magyar válogatott 1938-ban és 1954-ben jutott világbajnoki döntőbe.",
+      "difficulty": 2,
+      "category": "magyar-foci",
+      "source": {
+        "title": "FIFA — Teams to reach a final but never win",
+        "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/teams-reached-final-never-won-trophy-title"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "nemetorszag-argentina-2014-donto",
+      "statement": "Németország hosszabbításban győzte le Argentínát a 2014-es vb-döntőben.",
+      "answer": true,
+      "explanation": "Mario Götze hosszabbításban szerzett góljával Németország 1–0-ra nyert.",
+      "difficulty": 1,
+      "category": "vilagbajnoksag",
+      "source": {
+        "title": "FIFA — World Cup champions 1982–2022",
+        "url": "https://www.fifa.com/en/articles/world-cup-champions-1982-2022-italy-argentina-germany-brazil-france-spain"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "marokko-elso-afrikai-vb-elodonto",
+      "statement": "Marokkó volt az első afrikai válogatott, amely férfi vb-elődöntőbe jutott.",
+      "answer": true,
+      "explanation": "Marokkó 2022-ben első afrikai csapatként jutott be a férfi világbajnokság legjobb négy csapata közé.",
+      "difficulty": 1,
+      "category": "vilagbajnoksag",
+      "source": {
+        "title": "FIFA — FIFA World Cup Qatar 2022",
+        "url": "https://www.fifa.com/en/tournaments/mens/worldcup/qatar2022"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "elso-noi-vb-1995",
+      "statement": "Az első női FIFA-világbajnokságot 1995-ben rendezték.",
+      "answer": false,
+      "explanation": "Az első női FIFA-világbajnokságot 1991-ben rendezték Kínában.",
+      "difficulty": 2,
+      "category": "noi-foci",
+      "source": {
+        "title": "FIFA — Women's World Cup China 1991",
+        "url": "https://www.fifa.com/en/tournaments/womens/womensworldcup/fifa-womens-world-cup-china-1991"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "usa-nyerte-elso-noi-vb",
+      "statement": "Az Egyesült Államok nyerte az első női FIFA-világbajnokságot.",
+      "answer": true,
+      "explanation": "Az Egyesült Államok 2–1-re legyőzte Norvégiát az 1991-es döntőben.",
+      "difficulty": 2,
+      "category": "noi-foci",
+      "source": {
+        "title": "FIFA — USA–Norway, 1991",
+        "url": "https://www.fifa.com/en/tournaments/womens/womensworldcup/fifa-womens-world-cup-china-1991/articles/first-fifa-womens-world-cup-final-in-focus-usa-norway-1991"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "bek-elso-szezon-1960",
+      "statement": "A BEK első szezonja az 1960/61-es idény volt.",
+      "answer": false,
+      "explanation": "A Bajnokcsapatok Európa-kupája az 1955/56-os szezonban indult.",
+      "difficulty": 2,
+      "category": "bajnokok-ligaja",
+      "source": {
+        "title": "UEFA — European Cup and Champions League winners",
+        "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-honours-board-which-teams-have-won-the-european-cup/"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "bl-nev-1992-93",
+      "statement": "A sorozat az 1992/93-as idénytől viseli a Bajnokok Ligája nevet.",
+      "answer": true,
+      "explanation": "A BEK-et az 1992/93-as szezontól indították újra UEFA Champions League néven.",
+      "difficulty": 2,
+      "category": "bajnokok-ligaja",
+      "source": {
+        "title": "UEFA — European Cup and Champions League winners",
+        "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-honours-board-which-teams-have-won-the-european-cup/"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "real-madrid-elso-ot-bek",
+      "statement": "A Real Madrid megnyerte az első öt BEK-kiírást.",
+      "answer": true,
+      "explanation": "A Real Madrid 1956 és 1960 között öt egymást követő alkalommal győzött.",
+      "difficulty": 2,
+      "category": "bajnokok-ligaja",
+      "source": {
+        "title": "UEFA — European Cup and Champions League winners",
+        "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-honours-board-which-teams-have-won-the-european-cup/"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "puskas-harmincegy-evesen-real",
+      "statement": "Puskás Ferenc 31 évesen igazolt a Real Madridhoz.",
+      "answer": true,
+      "explanation": "Puskás 1958-ban, 31 évesen érkezett a Real Madridhoz a Budapest Honvédtól.",
+      "difficulty": 2,
+      "category": "magyar-foci",
+      "source": {
+        "title": "Real Madrid — Ferenc Puskas Biro",
+        "url": "https://www.realmadrid.com/en-US/the-club/history/football-legends/ferenc-puskas-biro"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "puskas-nem-nyert-bek",
+      "statement": "Puskás Ferenc nem nyert BEK-et a Real Madriddal.",
+      "answer": false,
+      "explanation": "Puskás három BEK-győzelmet szerzett a Real Madrid játékosaként.",
+      "difficulty": 2,
+      "category": "magyar-foci",
+      "source": {
+        "title": "Real Madrid — Ferenc Puskas Biro",
+        "url": "https://www.realmadrid.com/en-US/the-club/history/football-legends/ferenc-puskas-biro"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "barcelona-alapitas-1899",
+      "statement": "Az FC Barcelonát 1899-ben alapították.",
+      "answer": true,
+      "explanation": "Az FC Barcelona alapító ülését 1899. november 29-én tartották.",
+      "difficulty": 1,
+      "category": "klubtortenelem",
+      "source": {
+        "title": "FC Barcelona — 114 years of history",
+        "url": "https://www.fcbarcelona.com/en/club/news/1132934/114-years-of-history"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "leshelyzet-onmagaban-szabalytalan",
+      "statement": "Már önmagában szabálytalanság leshelyzetben állni.",
+      "answer": false,
+      "explanation": "A leshelyzet önmagában nem szabálytalanság; a játékost csak akkor büntetik, ha aktívan játékba avatkozik.",
+      "difficulty": 2,
+      "category": "szabalyismeret",
+      "source": {
+        "title": "IFAB — Law 11: Offside",
+        "url": "https://www.theifab.com/laws/latest/offside/"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "bedobasbol-kozvetlen-les",
+      "statement": "Bedobásból közvetlenül lesre lehet kerülni.",
+      "answer": false,
+      "explanation": "Nincs les, ha a játékos közvetlenül bedobásból kapja a labdát.",
+      "difficulty": 2,
+      "category": "szabalyismeret",
+      "source": {
+        "title": "IFAB — Law 11: Offside",
+        "url": "https://www.theifab.com/laws/latest/offside/"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "bedobasbol-kozvetlen-gol",
+      "statement": "Bedobásból közvetlenül szabályos gólt lehet szerezni.",
+      "answer": false,
+      "explanation": "Bedobásból közvetlenül nem szerezhető gól; ha a labda az ellenfél kapujába kerül, kirúgás következik.",
+      "difficulty": 2,
+      "category": "szabalyismeret",
+      "source": {
+        "title": "IFAB — Law 15: The Throw-in",
+        "url": "https://www.theifab.com/laws/latest/the-throw-in/"
+      },
+      "lastReviewed": "2026-07-15"
+    },
+    {
+      "id": "premier-league-mesterharmas-negy-perc",
+      "statement": "A Premier League leggyorsabb mesterhármasa több mint négy perc alatt született.",
+      "answer": false,
+      "explanation": "Sadio Mané 2015-ben 2 perc 56 másodperc alatt szerzett mesterhármast a Southampton játékosaként.",
+      "difficulty": 3,
+      "category": "rekordok",
+      "source": {
+        "title": "Premier League — Player records",
+        "url": "https://www.premierleague.com/en/news/662064/records-players"
+      },
+      "lastReviewed": "2026-07-15"
+    }
+  ]
+}
