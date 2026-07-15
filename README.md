@@ -16,19 +16,28 @@ VARGAS vizuális környezetben, regisztráció nélkül.
 ## Helyi indítás
 
 A projekt tiszta HTML, CSS és JavaScript; nincs buildlépés és nincs telepítendő
-csomag. A JSON-adatfájlok miatt helyi HTTP-szerverről kell futtatni.
+csomag. A `VARGAS Ténypróba` és a `Játékospárbaj` JSON-adatfájlokat tölt be,
+ezért a projektet helyi HTTP-szerverről kell futtatni.
+
+Ne nyisd meg ezeket a játékokat az `index.html` fájlra duplán kattintva vagy
+`file://` URL-ről: a böngészők biztonsági szabályai ilyenkor blokkolhatják a JSON
+betöltését.
+
+Nyiss terminált a repository gyökerében, majd indítsd el a szervert:
 
 ```text
-python -m http.server 8123
+python -m http.server 8000
 ```
 
-Ezután nyisd meg: `http://localhost:8123/`
+Ezután hagyd nyitva a terminált, és böngészőben nyisd meg:
+
+`http://localhost:8000/`
 
 Közvetlen játékútvonalak:
 
-- `http://localhost:8123/games/Ki-ez-a-játékos/app/`
-- `http://localhost:8123/games/igaz-vagy-hamis/app/`
-- `http://localhost:8123/games/jatekos-parbaj/app/`
+- `http://localhost:8000/games/Ki-ez-a-játékos/app/`
+- `http://localhost:8000/games/igaz-vagy-hamis/app/`
+- `http://localhost:8000/games/jatekos-parbaj/app/`
 
 ## Projektstruktúra
 
