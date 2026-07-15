@@ -487,6 +487,19 @@ a { color: inherit; }
 
 .game-card:hover { background: var(--black-soft); transform: translateY(-5px); }
 
+.game-card-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.game-card-link:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+
 .game-card-top {
   display: flex;
   align-items: flex-start;
