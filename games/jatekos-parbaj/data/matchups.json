@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-07-15",
+  "matchups": [
+    {
+      "id": "messi-vs-ronaldo",
+      "title": "Messi vagy Ronaldo?",
+      "description": "Tíz objektív összehasonlítás. Válassz játékost, majd nézd meg a pontos adatot és a hivatalos forrást.",
+      "leftPlayer": {
+        "id": "lionel-messi",
+        "displayName": "Lionel Messi",
+        "shortName": "Messi"
+      },
+      "rightPlayer": {
+        "id": "cristiano-ronaldo",
+        "displayName": "Cristiano Ronaldo",
+        "shortName": "Ronaldo"
+      }
+    }
+  ]
+}

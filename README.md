@@ -1,126 +1,59 @@
 # VARGAS Football Lab
 
-Interaktív, mobil-first focis játékplatform. Elkészült játékok:
+A VARGAS Football Lab egy mobil-first, reszponzív focis játékoldal. A projekt célja,
+hogy gyorsan elindítható, tanító jellegű kvízeket és játékokat kínáljon egységes
+VARGAS vizuális környezetben, regisztráció nélkül.
 
-## 🎮 „Ki ez a játékos?"
+## v0.1 Demo tartalma
 
-4 állítás alapján kell kitalálni, melyik futballistáról van szó. 10 kérdéses kör,
-4 válaszlehetőség, fokozatos nyom-felfedés, pontszámolás, eredménykártya és újrajátszás.
+- **Landing oldal** — a VARGAS játékok és közösségi csatornák bemutatása.
+- **Ki ez a játékos?** — játékosfelismerés négy fokozatosan felfedett nyomból.
+- **VARGAS Ténypróba** — tíz véletlenszerű igaz–hamis állítás azonnali,
+  forrással ellátott magyarázattal.
+- **Játékospárbaj: Messi vs Ronaldo** — tíz objektív összehasonlítás,
+  azonnali eredménnyel és hivatalos forrásokkal.
 
-**Kategóriák:** Magyar játékosok 🇭🇺 · Jelenlegi sztárok ⭐ · Régi legendák 🏆 · Kapusok 🧤 · Vegyes 🎲
+## Helyi indítás
 
-## ✅ „VARGAS Ténypróba — Igaz vagy hamis?”
+A projekt tiszta HTML, CSS és JavaScript; nincs buildlépés és nincs telepítendő
+csomag. A JSON-adatfájlok miatt helyi HTTP-szerverről kell futtatni.
 
-10 véletlenszerű focis állítás, két válaszlehetőség és minden döntés után azonnali, forrással ellátott magyarázat. Nincs időlimit; az újrajátszás minden alkalommal új kérdéssorrendet választ a kérdésbankból.
-
----
-
-## ▶️ Futtatás
-
-A projekt **tiszta HTML/CSS/JS** — nincs build és nincs telepítendő csomag. A JSON-kérdésbank miatt a teljes projektet helyi HTTP-szerverről ajánlott futtatni.
-
-### 1. Helyi szerver (ajánlott)
-
-Indíts statikus szervert a repository gyökeréből:
-
-```
+```text
 python -m http.server 8123
 ```
 
-Landing oldal: `http://localhost:8123/`
+Ezután nyisd meg: `http://localhost:8123/`
 
-VARGAS Ténypróba: `http://localhost:8123/games/igaz-vagy-hamis/app/`
+Közvetlen játékútvonalak:
 
-### 2. A „Ki ez a játékos?” közvetlen megnyitása
+- `http://localhost:8123/games/Ki-ez-a-játékos/app/`
+- `http://localhost:8123/games/igaz-vagy-hamis/app/`
+- `http://localhost:8123/games/jatekos-parbaj/app/`
 
-Az első játék továbbra is működik `file://` alól, mert az adatokat JavaScript-fájlból olvassa:
+## Projektstruktúra
 
-```
-games/Ki-ez-a-játékos/app/index.html
-```
-
----
-
-## 📁 Felépítés
-
-```
+```text
 VARGAS-Football_Lab/
-├── README.md
-├── docs/                       # projekt-vízió, arculat, célközönség, szabályok
-├── assets/                     # logók, színek, közösségi médiás képek
+├── index.html
+├── assets/
+├── logo/
+├── docs/
 └── games/
     ├── Ki-ez-a-játékos/
-    │   ├── projekt-leírása.md
-    │   ├── game-spec.md
-    │   ├── data-structure.md
-    │   └── app/                # ← a futtatható modul
-    │       ├── index.html
-    │       ├── css/
-    │       │   ├── brand.css   # közös VARGAS arculat (újrahasználható)
-    │       │   └── game.css    # játék-specifikus elrendezés
-    │       └── js/
-    │           ├── data.js     # kategóriák + játékosok (adatvezérelt)
-    │           ├── schema.js   # adat-validáció betöltéskor
-    │           ├── utils.js    # segédfüggvények
-    │           └── game.js     # játéklogika
-    └── igaz-vagy-hamis/         # az új játékstruktúra referenciamintája
-        ├── README.md
-        ├── data/
-        │   └── questions.json
-        ├── assets/
-        └── app/
-            ├── index.html
-            ├── css/game.css
-            └── js/
-                ├── schema.js
-                └── game.js
+    ├── igaz-vagy-hamis/
+    └── jatekos-parbaj/
 ```
 
-Az új játékok egységes szerkezete: `data/`, `app/`, `assets/`, `README.md`. A régebbi „Ki ez a játékos?” modul átszervezése nem része a Sprint 2-nek, így annak működő útvonalai változatlanok maradtak.
+Az újabb játékmodulok saját `app/`, `data/`, `assets/` és `README.md` részt
+használnak. A játékok kérdésbankjai adatvezérelten bővíthetők.
 
----
+## Jelenlegi korlátozások
 
-## ➕ Új tartalom hozzáadása
+A v0.1 statikus demó. Még nem tartalmaz ranglistát, felhasználói profilt,
+regisztrációt, adatmentést, backendet vagy online eredményszinkronizálást.
+Az eredmények az oldal bezárása vagy frissítése után nem maradnak meg.
 
-A rendszer **adatvezérelt** — kód módosítása nélkül bővíthető. Csak a
-`games/Ki-ez-a-játékos/app/js/data.js` fájlt kell szerkeszteni.
+## Arculat és támogatás
 
-**Új játékos** (egy kategória `players` tömbjébe):
-
-```js
-{
-  name: "Játékos Neve",
-  clues: [                 // pontosan 4 állítás, a nehéztől a könnyűig
-    "Legrejtélyesebb nyom.",
-    "Második nyom.",
-    "Harmadik nyom.",
-    "Legárulkodóbb nyom."
-  ],
-  difficulty: 2,           // 1–3
-  funFact: "Érdekesség, ami helyes válasz után jelenik meg.",
-  distractors: null        // null = automatikus elterelők a kategóriából
-}
-```
-
-**Új kategória** (a `categories` tömbbe): adj meg egy `id`-t (ASCII, kebab-case),
-`name`-et, `emoji`-t és a `players` tömböt. A kezdőképernyőn automatikusan megjelenik.
-
-A `schema.js` betöltéskor a böngésző konzoljára figyelmeztet, ha egy rekord hibás
-(pl. nem pontosan 4 állítás).
-
-### VARGAS Ténypróba
-
-Az új kérdések a `games/igaz-vagy-hamis/data/questions.json` fájlba kerülnek. Minden rekordhoz kötelező az állítás, a helyes logikai válasz, a magyarázat, a nehézség, a kategória, a hivatalos forrás és az utolsó ellenőrzés dátuma. A részletes séma a játék saját `README.md` fájljában található.
-
----
-
-## 🎨 Arculat
-
-VARGAS ORIGINAL: fekete `#000000`, piros `#BD1522`, fehér `#FFFFFF`.
-Sötét háttér, neon fények, nagy CTA-gombok, mobil-first, smooth animációk.
-
-## 🌐 Támogatás
-
-Bármely modern böngésző (Chrome, Edge, Firefox, Safari), asztali és mobil egyaránt.
-A megosztás a Web Share API-t használja (mobilon natív megosztó), ennek hiányában
-vágólapra másol.
+A felület a VARGAS fekete–piros–fehér arculatát követi, mobile-first kialakítással.
+Modern Chrome, Edge, Firefox és Safari böngészőkre készült.

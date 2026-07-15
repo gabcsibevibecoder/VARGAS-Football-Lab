@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0f0f" />
+  <meta name="description" content="VARGAS Játékospárbaj — tíz objektív focis összehasonlítás, azonnali magyarázattal és hivatalos forrással." />
+  <title>VARGAS Játékospárbaj — Messi vagy Ronaldo?</title>
+  <link rel="icon" type="image/png" href="../../../logo/Vargas%20logo-05.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <a class="skip-link" href="#game-content">Ugrás a játékhoz</a>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="back-link" href="../../../index.html" aria-label="Vissza a VARGAS kezdőlapjára">← Vissza</a>
+      <a class="brand" href="../../../index.html" aria-label="VARGAS kezdőlap">
+        <img src="../../../logo/Vargas%20logo-06.png" alt="VARGAS" />
+      </a>
+      <span class="game-number" aria-hidden="true">03</span>
+    </header>
+
+    <main id="game-content" class="game" tabindex="-1">
+      <section id="screen-home" class="screen screen-home is-active" aria-labelledby="home-title">
+        <div class="home-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> VARGAS Játékospárbaj</p>
+          <h1 id="home-title"><span id="home-left-player">Messi</span><br /><em>vagy</em> <span id="home-right-player">Ronaldo?</span></h1>
+          <p id="home-description" class="lead">Tíz objektív összehasonlítás. Válassz játékost, majd nézd meg a pontos adatot és a hivatalos forrást.</p>
+
+          <button id="start-button" class="button button-primary" type="button" disabled>
+            Párbaj indítása <span aria-hidden="true">→</span>
+          </button>
+          <p id="load-status" class="load-status" role="status">Adatok betöltése…</p>
+        </div>
+
+        <aside class="home-card" aria-label="A játék jellemzői">
+          <span class="v-mark" aria-hidden="true"></span>
+          <strong>VS</strong>
+          <span class="home-card-label">10 véletlenszerű kérdés</span>
+          <ul>
+            <li>Nincs időlimit</li>
+            <li>Azonnali magyarázat</li>
+            <li>Hivatalos források</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="screen-quiz" class="screen screen-quiz" aria-labelledby="question-text" hidden>
+        <div class="quiz-status">
+          <p><span id="question-index">1</span> / <span id="question-total">10</span></p>
+          <div class="progress-track" role="progressbar" aria-label="Játék előrehaladása" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+            <span id="progress-bar"></span>
+          </div>
+          <p><span id="score">0</span> helyes</p>
+        </div>
+
+        <article class="question-card">
+          <p id="question-category" class="question-label">Összehasonlítás</p>
+          <h1 id="question-text" tabindex="-1"></h1>
+
+          <div class="answer-grid" aria-label="Válaszlehetőségek">
+            <button class="player-button" type="button" data-slot="0">
+              <span class="player-marker" aria-hidden="true">A</span>
+              <span class="player-name"></span>
+              <span class="player-value" hidden></span>
+            </button>
+            <button class="player-button" type="button" data-slot="1">
+              <span class="player-marker" aria-hidden="true">B</span>
+              <span class="player-name"></span>
+              <span class="player-value" hidden></span>
+            </button>
+          </div>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite" tabindex="-1" hidden>
+            <div class="feedback-heading">
+              <span id="feedback-icon" aria-hidden="true"></span>
+              <strong id="feedback-verdict"></strong>
+            </div>
+            <p id="feedback-explanation"></p>
+            <p id="feedback-scope" class="feedback-scope"></p>
+            <div id="feedback-sources" class="feedback-sources" aria-label="Hivatalos források"></div>
+          </div>
+
+          <button id="next-button" class="button button-primary next-button" type="button" hidden>
+            Következő kérdés <span aria-hidden="true">→</span>
+          </button>
+        </article>
+      </section>
+
+      <section id="screen-result" class="screen screen-result" aria-labelledby="result-title" hidden>
+        <p class="eyebrow"><span aria-hidden="true"></span> Végeredmény</p>
+        <p class="result-score"><strong id="final-score">0</strong><span>/10</span></p>
+        <h1 id="result-title" tabindex="-1">Igazi VARGAS-adatszakértő!</h1>
+        <p id="result-copy" class="result-copy"></p>
+
+        <div class="result-breakdown" aria-label="Eredmények a helyes válasz játékosa szerint">
+          <div class="breakdown-item">
+            <span id="left-breakdown-name">Messi volt a helyes válasz</span>
+            <strong id="left-breakdown-score">0 / 0</strong>
+          </div>
+          <div class="breakdown-item">
+            <span id="right-breakdown-name">Ronaldo volt a helyes válasz</span>
+            <strong id="right-breakdown-score">0 / 0</strong>
+          </div>
+        </div>
+
+        <button id="replay-button" class="button button-primary" type="button">
+          Újra játszom <span aria-hidden="true">↻</span>
+        </button>
+        <a class="result-back" href="../../../index.html">Vissza a játékokhoz</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>VARGAS</span>
+      <small>Objektív tények. Gyors párbajok.</small>
+    </footer>
+  </div>
+
+  <script src="js/schema.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
